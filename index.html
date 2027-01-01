@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Maggie 💜</title>
+<meta name="description" content="Una cartita de año nuevo para ti, mi cielo">
+<meta property="og:title" content="Para Maggie, mi cielo 💜">
+<meta property="og:description" content="Ábrelo, es para ti ✨">
+<meta name="theme-color" content="#140a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche-1:#0b0822;
+    --noche-2:#1a0f3d;
+    --noche-3:#2b1766;
+    --azul:#3b6cff;
+    --azul-claro:#8fb0ff;
+    --morado:#8a4dff;
+    --morado-claro:#c9a8ff;
+    --cempa:#ff8a00;
+    --cempa-claro:#ffb52e;
+    --papel:#fbf7ff;
+    --tinta:#2a1a55;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:radial-gradient(ellipse at 50% 0%, var(--noche-3) 0%, var(--noche-2) 45%, var(--noche-1) 100%) fixed;
+    color:#fff;font-family:'Quicksand',system-ui,sans-serif;
+    overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+  }
+  body.cerrado{overflow:hidden}
+
+  #cielo,#fuegos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+  #cielo{z-index:0}
+  #fuegos{z-index:5}
+
+  /* ---------- petalos de cempasuchil ---------- */
+  .petalo{position:fixed;top:-40px;z-index:2;pointer-events:none;
+    animation:caer linear forwards}
+  @keyframes caer{
+    to{transform:translate(var(--dx),110vh) rotate(var(--rot))}
+  }
+
+  /* ---------- pantalla del sobre ---------- */
+  #inicio{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:28px;padding:16px;
+    transition:opacity 1s ease}
+  #inicio.fuera{opacity:0;pointer-events:none}
+  .titulo-inicio{font-family:'Dancing Script',cursive;font-size:clamp(2rem,8vw,3.2rem);
+    text-align:center;text-shadow:0 0 18px rgba(201,168,255,.7)}
+  .pista{font-size:.95rem;opacity:.8;letter-spacing:.05em;animation:latir 1.8s ease-in-out infinite}
+  @keyframes latir{50%{opacity:.35}}
+
+  .sobre{position:relative;width:min(320px,82vw);aspect-ratio:3/2;cursor:pointer;
+    perspective:900px;animation:flotar 3.5s ease-in-out infinite;
+    filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+  @keyframes flotar{50%{transform:translateY(-10px)}}
+  .sobre .atras{position:absolute;inset:0;border-radius:10px;
+    background:linear-gradient(135deg,#5a3bd6,#3b2a9e)}
+  .sobre .carta-mini{position:absolute;z-index:1;left:7%;right:7%;top:8%;bottom:8%;
+    background:var(--papel);border-radius:6px;transition:transform 1s cubic-bezier(.3,1.3,.5,1) .5s;
+    display:flex;align-items:flex-start;justify-content:center;padding-top:10%;
+    font-family:'Dancing Script',cursive;color:var(--tinta);font-size:1.3rem}
+  .sobre .frente{position:absolute;inset:0;z-index:2;border-radius:10px;
+    background:linear-gradient(160deg,#6d4cf0,#4a34c4);
+    clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+  .sobre .solapa{position:absolute;left:0;right:0;top:0;height:60%;
+    background:linear-gradient(180deg,#8a6cff,#5a3fe0);
+    clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;
+    transition:transform .8s ease;z-index:3;border-radius:10px 10px 0 0}
+  .sobre .sello{position:absolute;left:50%;top:48%;width:64px;height:64px;
+    transform:translate(-50%,-50%);z-index:4;transition:opacity .4s ease, transform .4s ease}
+  .sobre .para{position:absolute;bottom:12%;width:100%;text-align:center;z-index:2;
+    font-family:'Dancing Script',cursive;font-size:1.5rem;color:#fff;
+    text-shadow:0 2px 6px rgba(0,0,0,.35)}
+  .sobre.abierto{animation:none}
+  .sobre.abierto .sello{opacity:0;transform:translate(-50%,-50%) scale(1.6)}
+  .sobre.abierto .solapa{transform:rotateX(180deg);z-index:0}
+  .sobre.abierto .carta-mini{transform:translateY(-55%)}
+
+  /* ---------- la carta ---------- */
+  #contenido{position:relative;z-index:6;display:none;padding:48px 16px 80px;
+    max-width:680px;margin:0 auto}
+  #contenido.visible{display:block;animation:aparecer 1.2s ease both}
+  @keyframes aparecer{from{opacity:0;transform:translateY(30px)}}
+
+  .encabezado{text-align:center;margin-bottom:28px}
+  .anio{font-family:'Dancing Script',cursive;font-weight:700;
+    font-size:clamp(3.6rem,18vw,6.5rem);line-height:1;
+    background:linear-gradient(90deg,var(--azul-claro),var(--morado-claro),var(--cempa-claro));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 20px rgba(138,77,255,.55))}
+  .sub{opacity:.85;margin-top:6px;letter-spacing:.08em}
+
+  .carta{position:relative;background:var(--papel);color:var(--tinta);border-radius:14px;
+    padding:clamp(26px,6vw,46px) clamp(20px,6vw,44px) 40px;
+    box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 6px rgba(201,168,255,.25);
+    background-image:repeating-linear-gradient(transparent 0 33px,rgba(138,77,255,.09) 33px 34px)}
+  .carta .flor{position:absolute;width:74px;height:74px}
+  .carta .flor.a{top:-26px;left:-20px;transform:rotate(-12deg)}
+  .carta .flor.b{top:-22px;right:-18px;width:56px;height:56px}
+  .carta .flor.c{bottom:-24px;right:22px;width:62px;height:62px}
+  #texto{font-size:1.06rem;line-height:34px;white-space:pre-wrap;min-height:200px}
+  #texto .saludo,#texto .firma{font-family:'Dancing Script',cursive;font-size:1.7rem;color:#5a2fd0}
+  .cursor{display:inline-block;width:2px;height:1.1em;background:var(--morado);
+    vertical-align:-3px;margin-left:1px;animation:latir .8s step-end infinite}
+  #saltar{position:absolute;right:14px;bottom:10px;background:none;border:0;color:#7a5cc8;
+    font:inherit;font-size:.85rem;cursor:pointer;opacity:.75}
+
+  /* ---------- polaroids ---------- */
+  #recuerdos{margin-top:60px;opacity:0;transition:opacity 1.2s ease}
+  #recuerdos.visible{opacity:1}
+  #recuerdos h2{font-family:'Dancing Script',cursive;text-align:center;font-size:2.2rem;
+    margin-bottom:26px;color:var(--morado-claro)}
+  .polaroids{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 16px}
+  .polaroid{background:#fff;padding:10px 10px 38px;width:min(44vw,200px);
+    box-shadow:0 10px 24px rgba(0,0,0,.45);transform:rotate(var(--r));
+    transition:transform .35s ease;cursor:pointer;position:relative;
+    opacity:0;animation:soltar .7s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:var(--d)}
+  @keyframes soltar{from{opacity:0;transform:translateY(-40px) rotate(0) scale(1.15)}
+    to{opacity:1;transform:rotate(var(--r))}}
+  .polaroid:hover{transform:rotate(0) scale(1.05);z-index:2}
+  .polaroid .foto{aspect-ratio:1;background:linear-gradient(135deg,#d9ccff,#b7c9ff);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;color:#6a55b8;font-size:.85rem}
+  .polaroid img{width:100%;height:100%;object-fit:cover;display:block}
+  .polaroid .pie{position:absolute;left:0;right:0;bottom:8px;text-align:center;
+    font-family:'Dancing Script',cursive;color:var(--tinta);font-size:1.15rem}
+  .polaroid::before{content:"";position:absolute;top:-9px;left:50%;width:60px;height:20px;
+    transform:translateX(-50%) rotate(-3deg);background:rgba(201,168,255,.65)}
+
+  #visor{position:fixed;inset:0;z-index:20;background:rgba(8,5,25,.88);display:none;
+    align-items:center;justify-content:center;padding:16px}
+  #visor.visible{display:flex}
+  #visor .polaroid{width:min(86vw,420px);opacity:1;animation:none;transform:none;cursor:default}
+
+  /* ---------- final ---------- */
+  #final{text-align:center;margin-top:70px;opacity:0;transition:opacity 1.2s ease}
+  #final.visible{opacity:1}
+  #final p{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,7vw,2.6rem);
+    text-shadow:0 0 16px rgba(201,168,255,.6)}
+  #otraVez{margin-top:22px;border:0;border-radius:999px;padding:12px 26px;font:inherit;
+    font-weight:600;color:#fff;cursor:pointer;
+    background:linear-gradient(90deg,var(--azul),var(--morado));
+    box-shadow:0 8px 22px rgba(138,77,255,.45)}
+
+  @media (prefers-reduced-motion:reduce){
+    .sobre,.pista{animation:none}
+  }
+</style>
+</head>
+<body class="cerrado">
+
+<canvas id="cielo"></canvas>
+<canvas id="fuegos"></canvas>
+
+<section id="inicio">
+  <h1 class="titulo-inicio">Para ti, mi cielo 💜</h1>
+  <div class="sobre" id="sobre" role="button" aria-label="Abrir la carta" tabindex="0">
+    <div class="atras"></div>
+    <div class="carta-mini">Te amo ✨</div>
+    <div class="frente"></div>
+    <div class="solapa"></div>
+    <svg class="sello" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="#ff8a00"/>
+      <circle cx="32" cy="32" r="22" fill="none" stroke="#ffcf7a" stroke-width="2" stroke-dasharray="3 4"/>
+      <path d="M32 44 C20 35 18 27 24 23 C28 20 31 23 32 26 C33 23 36 20 40 23 C46 27 44 35 32 44Z" fill="#fff4e0"/>
+    </svg>
+    <div class="para">Para Maggie</div>
+  </div>
+  <p class="pista">toca el sobre</p>
+</section>
+
+<main id="contenido">
+  <header class="encabezado">
+    <div class="anio">2027</div>
+    <p class="sub">feliz año nuevo, amor de mi vida</p>
+  </header>
+
+  <article class="carta">
+    <span class="flor a" data-flor></span>
+    <span class="flor b" data-flor></span>
+    <span class="flor c" data-flor></span>
+    <div id="texto" aria-live="polite"></div>
+    <button id="saltar" type="button">mostrar todo ›</button>
+  </article>
+
+  <section id="recuerdos">
+    <h2>Nuestro 2026</h2>
+    <div class="polaroids" id="polaroids"></div>
+  </section>
+
+  <section id="final">
+    <p>Por muchos años más contigo,<br>mi niña 💜</p>
+    <button id="otraVez" type="button">✨ más fuegos artificiales ✨</button>
+  </section>
+</main>
+
+<div id="visor" role="dialog" aria-label="Foto"></div>
+
+<script>
+/* ============ EDITA AQUÍ ============ */
+
+// Pon tus fotos en la carpeta "fotos/" y escribe su nombre aquí.
+// "pie" es el texto escrito a mano abajo de la polaroid.
+const FOTOS = [
+  { src: "", pie: "mi uvita" },
+  { src: "", pie: "tú y yo" },
+  { src: "", pie: "mi pollito" },
+  { src: "", pie: "mi lugar favorito" },
+];
+
+const SALUDO = "Maggie, mi cielo:";
+
+const MENSAJE = `Se acaba el 2026 y no quería que terminara sin decirte, con calma y desde el corazón, todo lo que significas para mí.
+
+Este año tuvo de todo: días buenos, días pesados, risas que me dolieron la panza y momentos en los que lo único que necesitaba era escuchar tu voz. Y en todos estuviste tú, mi niña. Tú haces que lo difícil se sienta ligero y que lo bonito se sienta todavía más bonito.
+
+Gracias por tu paciencia, por tus abrazos, por cuidarme, por aguantar mis ocurrencias y por quererme tal como soy. Gracias por elegirme todos los días, amorcito.
+
+Para el 2027 no le pido mucho a la vida: que sigamos creciendo juntos, que nos sobren los motivos para reírnos, que cumplamos todos los planes que tenemos pendientes y que nunca se nos acabe esta forma tan nuestra de querernos.
+
+Eres mi pollito, mi uvita, mi corazón, mi vida entera. Eres el amor de mi vida.
+
+Feliz año nuevo, mi amor. Que este año empiece contigo, como quiero que empiecen todos los que vienen.
+
+Te amo muchísimo.`;
+
+const FIRMA = "Con todo mi amor,\nKarel, tu emparedado 🥪💜";
+
+/* ==================================== */
+
+const $ = s => document.querySelector(s);
+const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- flor de cempasuchil en SVG ---------- */
+function florSVG(){
+  const capas = [
+    {n:16,r:44,rx:9,ry:16,c:'#e96a00'},
+    {n:14,r:34,rx:8,ry:14,c:'#ff8a00'},
+    {n:12,r:24,rx:7,ry:12,c:'#ffa31a'},
+    {n:10,r:15,rx:6,ry:10,c:'#ffbf3d'},
+  ];
+  let s = '<svg viewBox="-60 -60 120 120" xmlns="http://www.w3.org/2000/svg">';
+  capas.forEach((k,i)=>{
+    for(let j=0;j<k.n;j++){
+      const a = (360/k.n)*j + i*11;
+      s += `<ellipse cx="0" cy="${-k.r+k.ry}" rx="${k.rx}" ry="${k.ry}" fill="${k.c}"
+              stroke="#c85400" stroke-width=".8" transform="rotate(${a})"/>`;
+    }
+  });
+  s += '<circle r="7" fill="#d86200"/><circle r="3.5" fill="#ffcf5a"/></svg>';
+  return s;
+}
+document.querySelectorAll('[data-flor]').forEach(el => el.innerHTML = florSVG());
+
+/* ---------- petalos cayendo ---------- */
+function petalo(){
+  const p = document.createElement('div');
+  p.className = 'petalo';
+  const tam = 10 + Math.random()*14;
+  const color = ['#ff8a00','#ffa31a','#ffbf3d','#e96a00'][Math.random()*4|0];
+  p.innerHTML = `<svg width="${tam}" height="${tam*1.4}" viewBox="0 0 10 14">
+    <path d="M5 0 C9 3 10 9 5 14 C0 9 1 3 5 0Z" fill="${color}" opacity=".9"/></svg>`;
+  p.style.left = Math.random()*100 + 'vw';
+  p.style.setProperty('--dx', (Math.random()*160-80)+'px');
+  p.style.setProperty('--rot', (Math.random()*720-360)+'deg');
+  p.style.animationDuration = (7 + Math.random()*6) + 's';
+  document.body.appendChild(p);
+  p.addEventListener('animationend', () => p.remove());
+}
+if(!reducido){ setInterval(petalo, 900); for(let i=0;i<5;i++) setTimeout(petalo, i*300); }
+
+/* ---------- estrellas ---------- */
+const cielo = $('#cielo'), cx = cielo.getContext('2d');
+const fuegos = $('#fuegos'), fx = fuegos.getContext('2d');
+let W, H, DPR, estrellas = [];
+function medir(){
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  [cielo, fuegos].forEach(c => { c.width = W*DPR; c.height = H*DPR; });
+  cx.setTransform(DPR,0,0,DPR,0,0); fx.setTransform(DPR,0,0,DPR,0,0);
+  estrellas = Array.from({length: Math.round(W*H/5000)}, () => ({
+    x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.3+.3,
+    f: Math.random()*Math.PI*2, v: .5 + Math.random()*1.5
+  }));
+}
+addEventListener('resize', medir); medir();
+
+/* ---------- fuegos artificiales ---------- */
+const COLORES = ['#8fb0ff','#3b6cff','#c9a8ff','#8a4dff','#ff8a00','#ffb52e','#ffffff','#ff7ad9'];
+let cohetes = [], chispas = [];
+
+function lanzar(x, y){
+  const destinoX = x ?? W*(.15 + Math.random()*.7);
+  const destinoY = y ?? H*(.12 + Math.random()*.35);
+  cohetes.push({ x: destinoX + (Math.random()*40-20), y: H, tx: destinoX, ty: destinoY,
+    c: COLORES[Math.random()*COLORES.length|0] });
+}
+function explotar(x, y, color){
+  const n = W < 500 ? 60 : 90;
+  const tipo = Math.random();
+  const color2 = COLORES[Math.random()*COLORES.length|0];
+  for(let i=0;i<n;i++){
+    let a = (Math.PI*2/n)*i, v = 2 + Math.random()*3;
+    if(tipo < .25){ // corazon
+      const t = a;
+      const hx = 16*Math.sin(t)**3;
+      const hy = -(13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t));
+      chispas.push({x, y, vx: hx*.28, vy: hy*.28, vida: 1, c: i%2 ? color : color2, g:.02});
+      continue;
+    }
+    chispas.push({x, y, vx: Math.cos(a)*v, vy: Math.sin(a)*v, vida: 1,
+      c: tipo < .6 ? color : (i%2 ? color : color2), g: .045});
+  }
+}
+let t0 = performance.now();
+function cuadro(t){
+  const dt = Math.min((t - t0)/16.7, 3); t0 = t;
+
+  cx.clearRect(0,0,W,H);
+  for(const e of estrellas){
+    const a = .35 + .65*Math.abs(Math.sin(e.f + t/1000*e.v));
+    cx.globalAlpha = a; cx.fillStyle = '#fff';
+    cx.beginPath(); cx.arc(e.x, e.y, e.r, 0, Math.PI*2); cx.fill();
+  }
+  cx.globalAlpha = 1;
+
+  fx.globalCompositeOperation = 'destination-out';
+  fx.fillStyle = 'rgba(0,0,0,.22)'; fx.fillRect(0,0,W,H);
+  fx.globalCompositeOperation = 'lighter';
+
+  cohetes = cohetes.filter(k => {
+    k.y -= 7*dt; k.x += (k.tx - k.x)*.02*dt;
+    fx.fillStyle = k.c; fx.beginPath(); fx.arc(k.x, k.y, 2.2, 0, Math.PI*2); fx.fill();
+    if(k.y <= k.ty){ explotar(k.x, k.y, k.c); return false; }
+    return true;
+  });
+  chispas = chispas.filter(p => {
+    p.vx *= .985; p.vy = p.vy*.985 + p.g*dt;
+    p.x += p.vx*dt; p.y += p.vy*dt; p.vida -= .012*dt;
+    if(p.vida <= 0) return false;
+    fx.globalAlpha = p.vida; fx.fillStyle = p.c;
+    fx.beginPath(); fx.arc(p.x, p.y, 2, 0, Math.PI*2); fx.fill();
+    return true;
+  });
+  fx.globalAlpha = 1;
+  requestAnimationFrame(cuadro);
+}
+requestAnimationFrame(cuadro);
+
+function show(cuantos, cada){
+  for(let i=0;i<cuantos;i++) setTimeout(() => lanzar(), i*cada);
+}
+// algunos fuegos suaves mientras espera
+const espera = setInterval(() => lanzar(), 2600);
+setTimeout(() => lanzar(), 600);
+
+/* ---------- abrir el sobre ---------- */
+const sobre = $('#sobre');
+let abierto = false;
+function abrir(){
+  if(abierto) return; abierto = true;
+  clearInterval(espera);
+  sobre.classList.add('abierto');
+  show(12, 220);
+  if(navigator.vibrate) navigator.vibrate([40, 60, 40]);
+  setTimeout(() => {
+    $('#inicio').classList.add('fuera');
+    document.body.classList.remove('cerrado');
+    $('#contenido').classList.add('visible');
+    scrollTo(0,0);
+    setTimeout(escribir, 900);
+    setInterval(() => { if(Math.random() < .7) lanzar(); }, 3200);
+  }, 2200);
+}
+sobre.addEventListener('click', abrir);
+sobre.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') abrir(); });
+
+/* ---------- maquina de escribir ---------- */
+const texto = $('#texto');
+let saltado = false, escrito = false;
+function escapar(s){ return s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function pintar(n){
+  const cuerpo = Array.from(MENSAJE).slice(0, n).join('');
+  texto.innerHTML = `<span class="saludo">${escapar(SALUDO)}</span>\n\n${escapar(cuerpo)}` +
+    (n < MENSAJE.length ? '<span class="cursor"></span>' : '');
+}
+function terminar(){
+  if(escrito) return; escrito = true;
+  pintar(Infinity);
+  texto.innerHTML += `\n\n<span class="firma">${escapar(FIRMA)}</span>`;
+  $('#saltar').remove();
+  show(8, 250);
+  setTimeout(mostrarFotos, 800);
+}
+function escribir(){
+  const letras = Array.from(MENSAJE).length;
+  let i = 0;
+  (function paso(){
+    if(saltado) return terminar();
+    i++; pintar(i);
+    if(i >= letras) return terminar();
+    const ch = MENSAJE[i-1];
+    const pausa = ch === '\n' ? 260 : /[.,:!?]/.test(ch) ? 180 : 28;
+    setTimeout(paso, reducido ? 0 : pausa);
+  })();
+}
+$('#saltar').addEventListener('click', () => { saltado = true; if(!escrito) terminar(); });
+
+/* ---------- polaroids ---------- */
+function polaroidHTML(f){
+  const foto = f.src ? `<img src="${f.src}" alt="${escapar(f.pie)}" loading="lazy">` : 'foto aquí';
+  return `<div class="foto">${foto}</div><div class="pie">${escapar(f.pie)}</div>`;
+}
+function mostrarFotos(){
+  const cont = $('#polaroids');
+  if(!FOTOS.length){ $('#recuerdos').remove(); mostrarFinal(); return; }
+  FOTOS.forEach((f, i) => {
+    const el = document.createElement('figure');
+    el.className = 'polaroid';
+    el.style.setProperty('--r', (Math.random()*12-6).toFixed(1)+'deg');
+    el.style.setProperty('--d', (i*.25)+'s');
+    el.innerHTML = polaroidHTML(f);
+    el.addEventListener('click', () => {
+      $('#visor').innerHTML = `<figure class="polaroid">${polaroidHTML(f)}</figure>`;
+      $('#visor').classList.add('visible');
+    });
+    cont.appendChild(el);
+  });
+  $('#recuerdos').classList.add('visible');
+  setTimeout(mostrarFinal, FOTOS.length*250 + 900);
+}
+$('#visor').addEventListener('click', () => $('#visor').classList.remove('visible'));
+
+function mostrarFinal(){ $('#final').classList.add('visible'); }
+$('#otraVez').addEventListener('click', () => show(16, 180));
+fuegos.style.pointerEvents = 'none';
+document.addEventListener('click', e => {
+  if(!abierto || e.target.closest('button,.polaroid,#visor')) return;
+  lanzar(e.clientX, e.clientY);
+});
+</script>
+</body>
+</html>
