@@ -373,9 +373,9 @@ function abrir(){
     document.body.classList.remove('cerrado');
     $('#contenido').classList.add('visible');
     scrollTo(0,0);
-    setTimeout(escribir, 900);
+    setTimeout(terminar, 200);
     setInterval(() => { if(Math.random() < .7) lanzar(); }, 3200);
-  }, 2200);
+  }, 1300);
 }
 sobre.addEventListener('click', abrir);
 sobre.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') abrir(); });
