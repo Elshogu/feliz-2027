@@ -142,10 +142,6 @@
   #final.visible{opacity:1}
   #final p{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,7vw,2.6rem);
     text-shadow:0 0 16px rgba(201,168,255,.6)}
-  #otraVez{margin-top:22px;border:0;border-radius:999px;padding:12px 26px;font:inherit;
-    font-weight:600;color:#fff;cursor:pointer;
-    background:linear-gradient(90deg,var(--azul),var(--morado));
-    box-shadow:0 8px 22px rgba(138,77,255,.45)}
 
   @media (prefers-reduced-motion:reduce){
     .sobre,.pista{animation:none}
@@ -194,8 +190,7 @@
   </section>
 
   <section id="final">
-    <p>Por muchos años más contigo,<br>mi niña 💜</p>
-    <button id="otraVez" type="button">✨ más fuegos artificiales ✨</button>
+    <p>De tu españolete 💜</p>
   </section>
 </main>
 
@@ -442,7 +437,6 @@ function mostrarFotos(){
 $('#visor').addEventListener('click', () => $('#visor').classList.remove('visible'));
 
 function mostrarFinal(){ $('#final').classList.add('visible'); }
-$('#otraVez').addEventListener('click', () => show(16, 180));
 fuegos.style.pointerEvents = 'none';
 document.addEventListener('click', e => {
   if(!abierto || e.target.closest('button,.polaroid,#visor')) return;
