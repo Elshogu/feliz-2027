@@ -215,19 +215,19 @@ const FOTOS = [
 
 const SALUDO = "Maggie, mi cielo:";
 
-const MENSAJE = `Se acaba el 2026 y no quería que terminara sin decirte, con calma y desde el corazón, todo lo que significas para mí.
+const MENSAJE = `Se acaba el 2026 y no quería que terminara sin hacerte algo bonito como esto, corazón. Sé que no puedo poner en texto todo lo que significas para mí, pero quiero decirte gracias, amor, por llegar a mi vida. Desde que llegaste todo ha sido increíble, mi vida se volvió mejor, todo se volvió más alegre. Y sé que hemos tenido problemas, algunos por mí, otros por ti y otros que son por culpa de gente aparte, pero a pesar de todo eso, mi cielo, estamos juntos, y cada que estamos juntos es como si nada más importara y nada más estuviera pasando a nuestro alrededor, solo tú y yo.
 
-Este año tuvo de todo: días buenos, días pesados, risas que me dolieron la panza y momentos en los que lo único que necesitaba era escuchar tu voz. Y en todos estuviste tú, mi niña. Tú haces que lo difícil se sienta ligero y que lo bonito se sienta todavía más bonito.
+Este año tuvo de todo: días buenos, días pesados, risas que me dolieron la panza y momentos en los que lo único que necesitaba era escuchar tu voz y sentirte cerca, pero en todos estuviste tú, mi niña. Tú haces que lo difícil se sienta ligero y que lo bonito se sienta todavía más bonito.
 
-Gracias por tu paciencia, por tus abrazos, por cuidarme, por aguantar mis ocurrencias y por quererme tal como soy. Gracias por elegirme todos los días, amorcito.
+Gracias por tu paciencia, por tus abrazos, por cuidarme, por aguantar mis mensadas, por acompañarme y por quererme tal como soy. Gracias por elegirme todos los días, amorcito.
 
-Para el 2027 no le pido mucho a la vida: que sigamos creciendo juntos, que nos sobren los motivos para reírnos, que cumplamos todos los planes que tenemos pendientes y que nunca se nos acabe esta forma tan nuestra de querernos.
+Para el 2027 solo le pido a Dios que nos siga acompañando como ya lo hace, que nos sobren los motivos para reírnos y para estar juntos, que cumplamos todos los planes que tenemos pendientes y que sigamos amándonos todos los días, corazón.
 
-Eres mi pollito, mi uvita, mi corazón, mi vida entera. Eres el amor de mi vida.
+Eres mi pollito, mi uvita, eres el amor de mi vida.
 
-Feliz año nuevo, mi amor. Que este año empiece contigo, como quiero que empiecen todos los que vienen.
+Feliz año nuevo, mi amor. Que este año empiece contigo, como quiero que empiecen todos los que Dios nos regale de vida, porque lo nuestro es para siempre, corazón. Tú y yo estamos hechos el uno para el otro, literalmente.
 
-Te amo muchísimo.`;
+Te amooooo demasiadooooo 💜`;
 
 const FIRMA = "Con todo mi amor,\nKarel, tu emparedado 🥪💜";
 
@@ -404,7 +404,7 @@ function escribir(){
     if(saltado) return terminar();
     i++; pintar(i);
     if(i >= letras) return terminar();
-    const ch = MENSAJE[i-1];
+    const ch = Array.from(MENSAJE)[i-1];
     const pausa = ch === '\n' ? 260 : /[.,:!?]/.test(ch) ? 180 : 28;
     setTimeout(paso, reducido ? 0 : pausa);
   })();
